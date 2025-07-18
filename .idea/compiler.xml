@@ -9,5 +9,8 @@
         <module name="shared-module" />
       </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="shipment" target="17" />
+    </bytecodeTargetLevel>
   </component>
 </project>
