@@ -6,11 +6,64 @@
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
-        <module name="shared-module" />
+        <module name="community-module" />
+      </profile>
+      <profile name="Annotation profile for shared-module" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.38/lombok-1.18.38.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.38/lombok-1.18.38.jar" />
+        </processorPath>
+        <module name="carrier-dto" />
+        <module name="carrier-event" />
+        <module name="inventory-command" />
+        <module name="order-command" />
+        <module name="carrier-command" />
+        <module name="payment-dto" />
+        <module name="inventory-event" />
+        <module name="order-dto" />
+        <module name="payment-event" />
+        <module name="payment-command" />
+        <module name="order-event" />
+      </profile>
+      <profile name="Annotation profile for inventory-dto" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.32/lombok-1.18.32.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.32/lombok-1.18.32.jar" />
+        </processorPath>
+        <module name="inventory-dto" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
       <module name="shipment" target="17" />
+      <module name="shipment-command" target="11" />
+      <module name="shipment-dto" target="11" />
+      <module name="shipment-event" target="11" />
     </bytecodeTargetLevel>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="carrier-command" options="-parameters" />
+      <module name="carrier-dto" options="-parameters" />
+      <module name="carrier-event" options="-parameters" />
+      <module name="inventory-command" options="-parameters" />
+      <module name="inventory-dto" options="-parameters" />
+      <module name="inventory-event" options="-parameters" />
+      <module name="order-command" options="-parameters" />
+      <module name="order-dto" options="-parameters" />
+      <module name="order-event" options="-parameters" />
+      <module name="payment-command" options="-parameters" />
+      <module name="payment-dto" options="-parameters" />
+      <module name="payment-event" options="-parameters" />
+      <module name="shipment-command" options="-parameters" />
+      <module name="shipment-dto" options="-parameters" />
+      <module name="shipment-event" options="-parameters" />
+      <module name="shipment-module" options="" />
+    </option>
   </component>
 </project>

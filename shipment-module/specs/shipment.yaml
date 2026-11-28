@@ -1,0 +1,221 @@
+openapi: 3.0.3
+info:
+  title: Shipment Service API
+  version: 1.0.0
+  description: |
+    Shipment service manages shipment creation, tracking, and status updates.
+
+servers:
+  - url: http://localhost:8082/api/shipments
+    description: Local development server
+
+tags:
+  - name: Shipment
+    description: Manage shipments
+  - name: Tracking
+    description: Shipment tracking endpoints
+
+paths:
+  /:
+    post:
+      tags: [Shipment]
+      summary: Create a new shipment
+      operationId: createShipment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateShipmentRequest'
+      responses:
+        '201':
+          description: Shipment created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShipmentResponse'
+        '400':
+          description: Invalid shipment data
+
+  /{shipmentId}:
+    get:
+      tags: [Shipment]
+      summary: Get shipment by ID
+      operationId: getShipmentById
+      parameters:
+        - name: shipmentId
+          in: path
+          required: true
+          description: Unique identifier of the shipment
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Shipment details found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShipmentResponse'
+        '404':
+          description: Shipment not found
+
+    put:
+      tags: [Shipment]
+      summary: Update shipment status
+      operationId: updateShipmentStatus
+      parameters:
+        - name: shipmentId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateShipmentStatusRequest'
+      responses:
+        '200':
+          description: Shipment status updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShipmentResponse'
+        '400':
+          description: Invalid request
+        '404':
+          description: Shipment not found
+
+  /track/{trackingNumber}:
+    get:
+      tags: [Tracking]
+      summary: Track shipment by tracking number
+      operationId: trackShipment
+      parameters:
+        - name: trackingNumber
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Tracking information
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TrackingResponse'
+        '404':
+          description: Tracking number not found
+
+components:
+  schemas:
+    CreateShipmentRequest:
+      type: object
+      required: [orderId, originAddress, destinationAddress, carrierCode]
+      properties:
+        orderId:
+          type: string
+          example: ORD-1001
+        originAddress:
+          $ref: '#/components/schemas/Address'
+        destinationAddress:
+          $ref: '#/components/schemas/Address'
+        carrierCode:
+          type: string
+          example: DHL
+        expectedDeliveryDate:
+          type: string
+          format: date
+          example: 2025-11-02
+
+    UpdateShipmentStatusRequest:
+      type: object
+      required: [status]
+      properties:
+        status:
+          $ref: '#/components/schemas/ShipmentStatus'
+        remarks:
+          type: string
+          example: Package delayed due to weather
+
+    ShipmentResponse:
+      type: object
+      properties:
+        shipmentId:
+          type: string
+          example: SHP-78932
+        orderId:
+          type: string
+          example: ORD-1001
+        carrierCode:
+          type: string
+          example: DHL
+        trackingNumber:
+          type: string
+          example: TRK-ABCD-9999
+        originAddress:
+          $ref: '#/components/schemas/Address'
+        destinationAddress:
+          $ref: '#/components/schemas/Address'
+        status:
+          $ref: '#/components/schemas/ShipmentStatus'
+        expectedDeliveryDate:
+          type: string
+          format: date
+          example: 2025-11-02
+        lastUpdated:
+          type: string
+          format: date-time
+          example: 2025-10-23T10:00:00Z
+
+    TrackingResponse:
+      type: object
+      properties:
+        trackingNumber:
+          type: string
+          example: TRK-ABCD-9999
+        status:
+          $ref: '#/components/schemas/ShipmentStatus'
+        currentLocation:
+          type: string
+          example: Bangalore Hub
+        estimatedDelivery:
+          type: string
+          format: date
+          example: 2025-10-26
+        lastUpdated:
+          type: string
+          format: date-time
+          example: 2025-10-23T12:00:00Z
+
+    Address:
+      type: object
+      required: [street, city, state, postalCode, country]
+      properties:
+        street:
+          type: string
+          example: "#17, Varshini Residency, Spoorthi Nagar"
+        city:
+          type: string
+          example: Bangalore
+        state:
+          type: string
+          example: Karnataka
+        postalCode:
+          type: string
+          example: "560061"
+        country:
+          type: string
+          example: India
+
+    ShipmentStatus:
+      type: string
+      enum:
+        - CREATED
+        - PICKED_UP
+        - IN_TRANSIT
+        - OUT_FOR_DELIVERY
+        - DELIVERED
+        - CANCELLED
+      example: IN_TRANSIT

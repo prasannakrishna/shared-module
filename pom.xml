@@ -21,6 +21,7 @@
         <module>payment-module</module>
         <module>inventory-module</module>
         <module>shipment-module</module>
+        <module>community-module</module>
     </modules>
 
     <properties>
